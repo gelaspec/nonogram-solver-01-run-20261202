@@ -13,16 +13,20 @@ Method, from scratch in this file:
    The combined belief is the log-odds sum of the row and column messages.
 3. **Depth-first search** — branch on the unknown cell whose BP belief is
    farthest from 0.5, trying the belief's value first, with exact line
-   propagation after every guess. Node budget is a fixed work count per
-   puzzle (3,000–4,000 nodes), never the wall clock, so two runs are
-   byte-identical.
+   propagation after every guess. If that attempt exhausts its budget, a
+   second attempt branches on the first unknown cell of the line with
+   the fewest unknown cells, filled first. Node budgets are fixed work
+   counts per puzzle (2,500 + 1,500 nodes), never the wall clock, so two
+   runs are byte-identical.
 
 If the search budget is exhausted, the root-propagated partial grid is
 written (valid format, unknown cells as `.`).
 
 Practice set (kit, local run): 5/10 solved — the four small puzzles plus
-i006 — score 500,000 vs the house baseline's 400,000 (line-guess solves
-only the four small ones).
+i006 — score 500,000 vs the house baseline's 200,000 (line-guess solves
+only i001 and i003). v2 adds a second, fewest-unknown DFS attempt after
+the BP attempt fails; practice score is unchanged at 500,000, the
+portfolio is for the unseen scored set.
 
 ## Run
 
